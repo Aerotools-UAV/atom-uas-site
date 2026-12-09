@@ -79,22 +79,29 @@ export const OFFICIAL_COUNTRIES = [
 ] as const;
 
 export const COMPANY_LEGAL = {
-  legalName: 'AeroTools – UAV S.L.',
-  brandName: 'ATOM / AeroTools',
-  nif: 'B86734522',
-  registeredAddress: 'Avda. de Bruselas, 31, 28108 Alcobendas (Madrid), España',
-  operationalOffice: 'Viveiro de Empresas, Pazo de Feiras e Congresos, 0, 27004 Lugo, España',
+  legalName: 'SOLUCIONES DE DIGITALIZACION MAP SLU',
+  tradeName: 'SDMAP',
+  brandName: 'ATOM / SDMAP',
+  nif: 'B06864599',
+  address: 'Viveiro de Empresas. Pazo de Feiras E Co, 0. 27004 Lugo, España',
   phone: '+34 722 233 458',
   email: 'info@atom-uas.com',
   linkedin: 'https://es.linkedin.com/company/aerotools-uav',
-  parentUrl: 'https://www.aerotools.es/',
 };
 
 export const SITE = {
   name: 'ATOM UAS',
   metrics: {
+    mwEs: '26.214',
+    mwEn: '26,214',
+    mwPre2026Es: '18.614',
+    mwPre2026En: '18,614',
+    mw2026Es: '7.600',
+    mw2026En: '7,600',
     plants: '731',
     countries: '16',
     continents: 5,
+    years: '13+',
+    foundedYear: 2013,
   },
 };

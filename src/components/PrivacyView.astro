@@ -15,8 +15,8 @@ const { lang } = Astro.props;
     </h1>
     <p class="mt-2 text-sm text-neutral-400">
       {lang === 'en'
-        ? 'GDPR & LOPD-GDD compliance — AeroTools – UAV S.L. (No tracking cookies used)'
-        : 'Cumplimiento RGPD y LOPD-GDD — AeroTools – UAV S.L. (Sitio web sin cookies de seguimiento)'}
+        ? `GDPR & LOPD-GDD compliance — ${COMPANY_LEGAL.legalName} (${COMPANY_LEGAL.tradeName}) · No tracking cookies`
+        : `Cumplimiento RGPD y LOPD-GDD — ${COMPANY_LEGAL.legalName} (${COMPANY_LEGAL.tradeName}) · Sitio web sin cookies de seguimiento`}
     </p>
   </div>
 </section>
@@ -27,9 +27,9 @@ const { lang } = Astro.props;
       <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
         <h2 class="text-xl font-semibold text-white">1. Data Controller</h2>
         <p><strong>Controller:</strong> {COMPANY_LEGAL.legalName}</p>
-        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
-        <p><strong>Registered Address:</strong> {COMPANY_LEGAL.registeredAddress}</p>
-        <p><strong>Operations Office:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Trade Name:</strong> {COMPANY_LEGAL.tradeName}</p>
+        <p><strong>NIF/CIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Address:</strong> {COMPANY_LEGAL.address}</p>
         <p><strong>Contact Email:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
       </div>
 
@@ -57,7 +57,7 @@ const { lang } = Astro.props;
         <p>We do not sell or share personal data with third parties for advertising. Strictly necessary technical infrastructure providers act as data processors or infrastructure hosts:</p>
         <ul class="list-disc pl-6 space-y-2">
           <li><strong>Static website hosting:</strong> GitHub Pages (GitHub, Inc. / GitHub B.V., serving static assets over HTTPS).</li>
-          <li><strong>Contact form API endpoint:</strong> ATOM Suite infrastructure (<code>suite.atom-uas.com</code>) operated by {COMPANY_LEGAL.legalName}.</li>
+          <li><strong>Contact form API endpoint:</strong> ATOM Suite infrastructure (<code>suite.atom-uas.com</code>) operated for {COMPANY_LEGAL.tradeName} / ATOM.</li>
           <li><strong>Corporate email & communications:</strong> Microsoft 365 / Exchange Online (Microsoft Ireland Operations Ltd., EU/EEA).</li>
         </ul>
       </div>
@@ -81,10 +81,10 @@ const { lang } = Astro.props;
     <>
       <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
         <h2 class="text-xl font-semibold text-white">1. Responsable del tratamiento</h2>
-        <p><strong>Responsable:</strong> {COMPANY_LEGAL.legalName}</p>
-        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
-        <p><strong>Domicilio social:</strong> {COMPANY_LEGAL.registeredAddress}</p>
-        <p><strong>Oficina operativa:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Identidad del Responsable:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>Nombre comercial:</strong> {COMPANY_LEGAL.tradeName}</p>
+        <p><strong>NIF/CIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Dirección:</strong> {COMPANY_LEGAL.address}</p>
         <p><strong>Correo de contacto y ejercicio de derechos:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
       </div>
 
@@ -114,7 +114,7 @@ const { lang } = Astro.props;
         </p>
         <ul class="list-disc pl-6 space-y-2">
           <li><strong>Alojamiento web estático:</strong> GitHub Pages (GitHub, Inc. / GitHub B.V.), para la entrega estática segura mediante HTTPS.</li>
-          <li><strong>Infraestructura de formulario de contacto:</strong> API propia en <code>suite.atom-uas.com</code> operada bajo titularidad de {COMPANY_LEGAL.legalName}.</li>
+          <li><strong>Infraestructura de formulario de contacto:</strong> API propia en <code>suite.atom-uas.com</code> operada para {COMPANY_LEGAL.tradeName} / ATOM.</li>
           <li><strong>Correo electrónico corporativo:</strong> Microsoft 365 / Exchange Online (Microsoft Ireland Operations Ltd., EEE).</li>
         </ul>
       </div>

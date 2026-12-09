@@ -16,22 +16,21 @@ const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy
     </h1>
     <p class="mt-2 text-sm text-neutral-400">
       {lang === 'en'
-        ? 'Updated corporate and regulatory details — AeroTools – UAV S.L.'
-        : 'Información corporativa y condiciones de uso — AeroTools – UAV S.L.'}
+        ? `Corporate identification and terms of use — ${COMPANY_LEGAL.legalName} (${COMPANY_LEGAL.tradeName})`
+        : `Datos del responsable y condiciones de uso — ${COMPANY_LEGAL.legalName} (${COMPANY_LEGAL.tradeName})`}
     </p>
   </div>
 </section>
 
-<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 prose prose-invert max-w-none space-y-8 text-sm sm:text-base text-neutral-300 leading-relaxed">
+<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8 text-sm sm:text-base text-neutral-300 leading-relaxed">
   {lang === 'en' ? (
     <>
       <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
         <h2 class="text-xl font-semibold text-white">1. Data Controller & Website Owner</h2>
         <p><strong>Company Name:</strong> {COMPANY_LEGAL.legalName}</p>
-        <p><strong>Brand / Platform:</strong> ATOM ({COMPANY_LEGAL.brandName})</p>
-        <p><strong>Tax ID (NIF):</strong> {COMPANY_LEGAL.nif}</p>
-        <p><strong>Registered Address:</strong> {COMPANY_LEGAL.registeredAddress}</p>
-        <p><strong>Operations Office:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Trade Name:</strong> {COMPANY_LEGAL.tradeName}</p>
+        <p><strong>Tax ID (NIF/CIF):</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Address:</strong> {COMPANY_LEGAL.address}</p>
         <p><strong>Email:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
         <p><strong>Domain:</strong> https://www.atom-uas.com</p>
       </div>
@@ -39,14 +38,14 @@ const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-white">2. Purpose & Applicable Law</h2>
         <p>
-          In compliance with Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSICE), Regulation (EU) 2016/679 (GDPR), and Spanish Organic Law 3/2018 (LOPD-GDD), {COMPANY_LEGAL.legalName} makes this Legal Notice available to users of <strong>www.atom-uas.com</strong>.
+          In compliance with Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSICE), Regulation (EU) 2016/679 (GDPR), and Spanish Organic Law 3/2018 (LOPD-GDD), {COMPANY_LEGAL.legalName} ({COMPANY_LEGAL.tradeName}) makes this Legal Notice available to users of <strong>www.atom-uas.com</strong>.
         </p>
       </div>
 
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-white">3. General Terms of Use</h2>
         <p>
-          Access to and browsing of this website confers the status of user and implies acceptance of the terms set out herein. Access does not in itself establish any commercial relationship with {COMPANY_LEGAL.legalName}. Users undertake to use the site, its content, and contact forms lawfully, in good faith, and without infringing third-party rights or disrupting technical operations.
+          Access to and browsing of this website confers the status of user and implies acceptance of the terms set out herein. Access does not in itself establish any commercial relationship with {COMPANY_LEGAL.tradeName}. Users undertake to use the site, its content, and contact forms lawfully, in good faith, and without infringing third-party rights or disrupting technical operations.
         </p>
       </div>
 
@@ -76,11 +75,10 @@ const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy
     <>
       <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
         <h2 class="text-xl font-semibold text-white">1. Datos del Responsable</h2>
-        <p><strong>Denominación social:</strong> {COMPANY_LEGAL.legalName}</p>
-        <p><strong>Nombre comercial / Plataforma:</strong> ATOM ({COMPANY_LEGAL.brandName})</p>
-        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
-        <p><strong>Domicilio social:</strong> {COMPANY_LEGAL.registeredAddress}</p>
-        <p><strong>Oficina operativa:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Identidad del Responsable:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>Nombre comercial:</strong> {COMPANY_LEGAL.tradeName}</p>
+        <p><strong>NIF/CIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Dirección:</strong> {COMPANY_LEGAL.address}</p>
         <p><strong>Correo electrónico:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
         <p><strong>Dominio:</strong> https://www.atom-uas.com</p>
       </div>
@@ -88,24 +86,24 @@ const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-white">2. Marco normativo</h2>
         <p>
-          {COMPANY_LEGAL.legalName}, como titular y responsable de este sitio web, cumple con la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSICE), el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPD-GDD).
+          {COMPANY_LEGAL.legalName} ({COMPANY_LEGAL.tradeName}), como responsable de esta web, asume el compromiso de procesar la información de los usuarios y clientes con plenas garantías y cumplir con la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPD-GDD), el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD) y la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE).
         </p>
       </div>
 
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-white">3. Condiciones generales de uso</h2>
         <p>
-          El acceso y navegación por <strong>www.atom-uas.com</strong> atribuye la condición de usuario y supone la aceptación de las presentes condiciones vigentes en cada momento. El mero acceso a la web no supone el inicio de una relación comercial.
+          Las presentes Condiciones Generales regulan el uso (incluyendo el mero acceso) de las páginas integrantes del sitio web <strong>www.atom-uas.com</strong>. El acceso a la presente web no supone, en modo alguno, el inicio de una relación comercial.
         </p>
         <p>
-          El usuario se compromete a utilizar el sitio web y sus contenidos de forma lícita, conforme a la buena fe y al orden público, absteniéndose de realizar conductas que puedan dañar la imagen, los intereses o los sistemas técnicos de {COMPANY_LEGAL.legalName} o de terceros.
+          El usuario se compromete a utilizar el sitio web, sus servicios y contenidos sin contravenir la legislación vigente, la buena fe y el orden público, absteniéndose de realizar conductas que puedan dañar la imagen, los intereses o los sistemas técnicos de {COMPANY_LEGAL.tradeName} / ATOM o de terceros.
         </p>
       </div>
 
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-white">4. Propiedad intelectual e industrial</h2>
         <p>
-          Todos los contenidos de esta web (textos, código fuente, diseño, marcas, logotipos, capturas de software e imágenes) son titularidad de {COMPANY_LEGAL.legalName} o de sus legítimos licenciantes, quedando prohibida su reproducción, distribución o transformación total o parcial sin autorización expresa por escrito.
+          Todos los contenidos de esta web (textos, código fuente, diseño, marcas, logotipos, capturas de software e imágenes) son titularidad de {COMPANY_LEGAL.legalName} o de sus legítimos licenciantes, quedando prohibida su reproducción, distribución o comunicación pública total o parcial sin autorización expresa por escrito.
         </p>
       </div>
 

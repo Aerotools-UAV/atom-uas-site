@@ -1,7 +1,7 @@
 ---
 import GlobalPlantsGlobe from './GlobalPlantsGlobe.astro';
 import CtaBanner from './CtaBanner.astro';
-import { ROUTE_PAIRS, type Lang } from '../data/site';
+import { ROUTE_PAIRS, SITE, type Lang } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -65,27 +65,27 @@ const copy =
         counters: [
           {
             icon: '/images/icons/plantas-inspeccionadas.png',
-            value: '200',
+            value: SITE.metrics.plants,
             title: 'Inspected plants',
-            text: 'We have deployed our solutions across a large number of photovoltaic plants.',
+            text: 'Solar photovoltaic plants inspected globally with ATOM.',
           },
           {
             icon: '/images/icons/mw.png',
-            value: '5,200',
-            title: 'MW',
-            text: 'Over a year our drones have taken off daily for analysis and reporting.',
-          },
-          {
-            icon: '/images/icons/paises.png',
-            value: '16',
-            title: 'Countries',
-            text: 'We operate across 16 countries in 5 continents and continue to expand.',
+            value: `${SITE.metrics.mwEn} MW`,
+            title: 'Cumulative total',
+            text: `${SITE.metrics.mwPre2026En} MW prior + ${SITE.metrics.mw2026En} MW inspected in 2026.`,
           },
           {
             icon: '/images/icons/acuerdos-marco.png',
-            value: '1,800',
-            title: 'MW under framework agreements',
-            text: 'Over a year our drones have taken off daily for analysis and reporting.',
+            value: `${SITE.metrics.mw2026En} MW`,
+            title: 'In 2026',
+            text: 'Inspected capacity during 2026 across our active drone campaigns.',
+          },
+          {
+            icon: '/images/icons/paises.png',
+            value: SITE.metrics.countries,
+            title: 'Countries (5 continents)',
+            text: 'Active operations across Europe, the Americas, Africa, Asia, and Oceania.',
           },
         ],
       }
@@ -142,27 +142,27 @@ const copy =
         counters: [
           {
             icon: '/images/icons/plantas-inspeccionadas.png',
-            value: '200',
+            value: SITE.metrics.plants,
             title: 'Plantas inspeccionadas',
-            text: 'Hemos implantado nuestras soluciones en una gran cantidad de plantas fotovoltaicas.',
+            text: 'Plantas fotovoltaicas inspeccionadas globalmente con ATOM.',
           },
           {
             icon: '/images/icons/mw.png',
-            value: '5.200',
-            title: 'Mw',
-            text: 'En un año nuestros drones han despegado diariamente para la análisis y elaboración de informes.',
-          },
-          {
-            icon: '/images/icons/paises.png',
-            value: '16',
-            title: 'Países',
-            text: 'Estamos presentes en 16 países en todo el mundo y continuamos expandiéndonos.',
+            value: `${SITE.metrics.mwEs} MW`,
+            title: 'MW acumulados totales',
+            text: `${SITE.metrics.mwPre2026Es} MW previos + ${SITE.metrics.mw2026Es} MW en 2026.`,
           },
           {
             icon: '/images/icons/acuerdos-marco.png',
-            value: '1.800',
-            title: 'Mw bajo acuerdos marco',
-            text: 'En un año nuestros drones han despegado diariamente para la análisis y elaboración de informes.',
+            value: `${SITE.metrics.mw2026Es} MW`,
+            title: 'MW en 2026',
+            text: 'Capacidad inspeccionada durante 2026 en nuestras campañas con dron.',
+          },
+          {
+            icon: '/images/icons/paises.png',
+            value: SITE.metrics.countries,
+            title: 'Países (5 continentes)',
+            text: 'Presencia operativa en Europa, América, África, Asia y Oceanía.',
           },
         ],
       };
