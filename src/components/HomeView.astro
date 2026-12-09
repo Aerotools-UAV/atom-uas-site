@@ -1,0 +1,313 @@
+---
+import GlobalPlantsGlobe from './GlobalPlantsGlobe.astro';
+import CtaBanner from './CtaBanner.astro';
+import { ROUTE_PAIRS, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const whatIsHref = lang === 'en' ? ROUTE_PAIRS.whatIsAtom.en : ROUTE_PAIRS.whatIsAtom.es;
+
+const copy =
+  lang === 'en'
+    ? {
+        h1: 'SAVE. MANAGE. AUTOMATE',
+        heroDesc:
+          'ATOM is a suite of services aimed at the advanced management of inspections across industrial assets',
+        heroBtn: 'Discover ATOM',
+        whatTitle: 'What is ATOM',
+        whatDesc:
+          'ATOM is a suite of services aimed at the advanced management of inspections across industrial assets. It integrates optimised procedures for data capture with drones and other systems, alongside software for data analysis and workspaces for result visualisation, reporting, and O&M operations management.',
+        pillars: [
+          {
+            icon: '/images/icons/sistema-avanzado-de-inspeccion.png',
+            title: 'Advanced Inspection System',
+            text: 'Advanced inspections that address in an integrated and comprehensive manner all phases of an industrial inspection.',
+          },
+          {
+            icon: '/images/icons/gis-data.png',
+            title: 'GIS + Data',
+            text: 'ATOM is built on a GIS environment for georeferencing captured data and inspection results on the asset Digital Model.',
+          },
+          {
+            icon: '/images/icons/industria-4-0.png',
+            title: 'Industry 4.0',
+            text: 'Platform for implementing intelligent technologies for data handling across organisations, people, and industrial assets.',
+          },
+          {
+            icon: '/images/icons/business-inteligence.png',
+            title: 'Business Intelligence',
+            text: 'ATOM provides the tools to transform information into knowledge, improving the decision-making process.',
+          },
+          {
+            icon: '/images/icons/repositorio-inspecciones.png',
+            title: 'Inspection Repository',
+            text: 'Storage and management of all inspection-related data for query and comparative analysis.',
+          },
+          {
+            icon: '/images/icons/inteligencia-artificial.png',
+            title: 'Artificial Intelligence',
+            text: 'ATOM as a platform for the development and application of new AI techniques applied to the industrial sector.',
+          },
+        ],
+        targetEyebrow: 'WHO ARE OUR SOLUTIONS DESIGNED FOR?',
+        solarTitle: 'Solar Photovoltaic',
+        solarDesc:
+          'Specifically developed for the SOLAR PHOTOVOLTAIC sector, it is a powerful tool for drone thermographic inspection of modules, junction boxes, and inverters. It enables in-depth analysis applying thermography at different thermal resolutions or inverse thermography, electroluminescence studies, or additional on-site tasks such as module inventory or tracker height measurement.',
+        otherTitle: 'Other Industrial Verticals',
+        otherDesc1:
+          'New functionalities are already applied and under development for other industrial VERTICALS, such as road infrastructure assets (slopes, viaducts, etc.) or port facilities (gantry cranes, roofs, etc.).',
+        otherDesc2:
+          'ATOM is a proprietary development built from R&D work and projects supported by leading national bodies, such as CDTI, RED.ES, or the BFAero acceleration programme of the Xunta de Galicia Civil UAVs Initiative.',
+        moreInfo: '+ Info',
+        counters: [
+          {
+            icon: '/images/icons/plantas-inspeccionadas.png',
+            value: '200',
+            title: 'Inspected plants',
+            text: 'We have deployed our solutions across a large number of photovoltaic plants.',
+          },
+          {
+            icon: '/images/icons/mw.png',
+            value: '5,200',
+            title: 'MW',
+            text: 'Over a year our drones have taken off daily for analysis and reporting.',
+          },
+          {
+            icon: '/images/icons/paises.png',
+            value: '16',
+            title: 'Countries',
+            text: 'We operate across 16 countries in 5 continents and continue to expand.',
+          },
+          {
+            icon: '/images/icons/acuerdos-marco.png',
+            value: '1,800',
+            title: 'MW under framework agreements',
+            text: 'Over a year our drones have taken off daily for analysis and reporting.',
+          },
+        ],
+      }
+    : {
+        h1: 'AHORRAR. GESTIONAR. AUTOMATIZAR',
+        heroDesc:
+          'ATOM es una suite de servicios dirigidos a la gestión avanzada de inspecciones en activos industriales',
+        heroBtn: 'Descubre ATOM',
+        whatTitle: 'Qué es ATOM',
+        whatDesc:
+          'ATOM es una suite de servicios dirigidos a la gestión avanzada de inspecciones en activos industriales. Integra procedimientos optimizados para la captura de datos con drones y otros sistemas, con software para el análisis de la información y entornos de trabajo para la visualización de resultados, informes y gestión de operaciones O&M.',
+        pillars: [
+          {
+            icon: '/images/icons/sistema-avanzado-de-inspeccion.png',
+            title: 'Sistema Avanzado de Inspección',
+            text: 'Inspecciones avanzadas que abordan de forma global e integrada todas las fases de las que se compone una inspección industrial.',
+          },
+          {
+            icon: '/images/icons/gis-data.png',
+            title: 'GIS + Data',
+            text: 'ATOM se confecciona sobre un entorno GIS para la georreferenciación de los datos capturados y de los resultados de la inspección sobre el Modelo Digital del activo.',
+          },
+          {
+            icon: '/images/icons/industria-4-0.png',
+            title: 'Industria 4.0',
+            text: 'Plataforma para la implementación de tecnologías inteligentes para el manejo de datos entre organizaciones, personas y activos industriales.',
+          },
+          {
+            icon: '/images/icons/business-inteligence.png',
+            title: 'Business Inteligence',
+            text: 'ATOM proporciona las herramientas para la transformación de la información en conocimiento, de cara a mejorar el proceso de toma de decisiones.',
+          },
+          {
+            icon: '/images/icons/repositorio-inspecciones.png',
+            title: 'Repositorio Inspecciones',
+            text: 'Almacenamiento manejo toda la información relativa a inspecciones para su consulta y análisis comparado.',
+          },
+          {
+            icon: '/images/icons/inteligencia-artificial.png',
+            title: 'Inteligencia Artificial',
+            text: 'ATOM como plataforma para el desarrollo y aplicación de nuevas técnicas de IA aplicada al ámbito industrial.',
+          },
+        ],
+        targetEyebrow: '¿A QUIÉN VAN DIRIGIDAS NUESTRAS SOLUCIONES?',
+        solarTitle: 'Solar Fotovoltaico',
+        solarDesc:
+          'Específicamente desarrollado para el sector SOLAR FOTOVOLTAICO, es una potente herramienta para la inspección termográfica de módulos con dron y cajas de conexión e inversores. Permite realizar análisis en profundidad, aplicando termografías a diferentes resoluciones térmicas o termografía inversa; realizar estudios de Electroluminiscencia o incorporar otras tareas necesarias en planta como el inventariado de módulos o la medición de altura de seguidores.',
+        otherTitle: 'Otros Verticales Industria',
+        otherDesc1:
+          'Ya se aplica y están en desarrollo nuevas funcionalidades para otros VERTICALES de la industria, como es el caso de los activos en Carreteras (taludes, viaductos, etc.) o en Instalaciones Portuarias (grúas pórtico, cubiertas, etc.),',
+        otherDesc2:
+          'ATOM es un desarrollo propio a partir de trabajos y proyectos de I+D apoyados por los principales organismos nacionales, como CDTI, RED.ES o el programa de aceleración BFAero de la Civil UAV Initiative de la Xunta de Galicia.',
+        moreInfo: '+ Info',
+        counters: [
+          {
+            icon: '/images/icons/plantas-inspeccionadas.png',
+            value: '200',
+            title: 'Plantas inspeccionadas',
+            text: 'Hemos implantado nuestras soluciones en una gran cantidad de plantas fotovoltaicas.',
+          },
+          {
+            icon: '/images/icons/mw.png',
+            value: '5.200',
+            title: 'Mw',
+            text: 'En un año nuestros drones han despegado diariamente para la análisis y elaboración de informes.',
+          },
+          {
+            icon: '/images/icons/paises.png',
+            value: '16',
+            title: 'Países',
+            text: 'Estamos presentes en 16 países en todo el mundo y continuamos expandiéndonos.',
+          },
+          {
+            icon: '/images/icons/acuerdos-marco.png',
+            value: '1.800',
+            title: 'Mw bajo acuerdos marco',
+            text: 'En un año nuestros drones han despegado diariamente para la análisis y elaboración de informes.',
+          },
+        ],
+      };
+---
+
+<!-- Hero with original aerial solar plant video -->
+<section class="relative overflow-hidden border-b border-white/10 bg-[#050505]">
+  <div
+    class="absolute inset-0 bg-cover bg-center opacity-40"
+    style="background-image: url('/images/hero/solar-aerial.jpg');"
+    aria-hidden="true"
+  ></div>
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/Dtgc4LzNXX0?autoplay=1&mute=1&loop=1&playlist=Dtgc4LzNXX0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+      title="ATOM Aerial Solar Inspection Video"
+      allow="autoplay; encrypted-media"
+      tabindex="-1"
+      class="absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0 opacity-75"
+    ></iframe>
+  </div>
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-[#050505]/50 via-[#050505]/40 to-[#050505]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto flex min-h-[76vh] max-w-5xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+    <img
+      src="/images/logos/atom-mark.png"
+      alt="ATOM"
+      width="96"
+      height="96"
+      class="mb-6 h-20 w-20 object-contain"
+    />
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+      {copy.h1}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base sm:text-xl text-neutral-300 leading-relaxed">
+      {copy.heroDesc}
+    </p>
+    <div class="mt-8">
+      <a href={whatIsHref} class="atom-btn-primary">
+        {copy.heroBtn}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Qué es ATOM + 6 Pillars -->
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-3xl text-center">
+    <h2 class="text-3xl font-bold text-white">{copy.whatTitle}</h2>
+    <p class="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
+      {copy.whatDesc}
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {copy.pillars.map((pillar) => (
+      <article class="atom-card rounded-xl p-6 text-center">
+        <img
+          src={pillar.icon}
+          alt={pillar.title}
+          width="188"
+          height="119"
+          class="mx-auto h-20 w-auto object-contain"
+          loading="lazy"
+        />
+        <h3 class="mt-5 text-lg font-semibold text-white">{pillar.title}</h3>
+        <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">{pillar.text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<!-- Target Sectors -->
+<section class="border-y border-white/10 bg-[#0B0B0B]/60">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 space-y-16">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#EE763C]">
+        {copy.targetEyebrow}
+      </p>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-2 items-center">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">{copy.solarTitle}</h2>
+        <p class="mt-4 text-neutral-300 leading-relaxed">{copy.solarDesc}</p>
+        <div class="mt-6">
+          <a href={whatIsHref} class="atom-btn-secondary">{copy.moreInfo}</a>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-xl border border-white/10 bg-[#050505]">
+        <img
+          src="/images/hero/solar-pv.jpg"
+          alt={copy.solarTitle}
+          class="w-full h-72 object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-2 items-center">
+      <div class="order-2 lg:order-1 overflow-hidden rounded-xl border border-white/10 bg-[#050505]">
+        <img
+          src="/images/hero/other-verticals.jpg"
+          alt={copy.otherTitle}
+          class="w-full h-72 object-cover"
+          loading="lazy"
+        />
+      </div>
+      <div class="order-1 lg:order-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">{copy.otherTitle}</h2>
+        <p class="mt-4 text-neutral-300 leading-relaxed">{copy.otherDesc1}</p>
+        <p class="mt-3 text-neutral-300 leading-relaxed">{copy.otherDesc2}</p>
+        <div class="mt-6">
+          <a href={whatIsHref} class="atom-btn-secondary">{copy.moreInfo}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D Interactive Global Coverage Globe + Counters -->
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 space-y-12">
+  <GlobalPlantsGlobe lang={lang} />
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {copy.counters.map((counter) => (
+      <div class="atom-card rounded-xl p-6 text-center">
+        <img
+          src={counter.icon}
+          alt={counter.title}
+          width="64"
+          height="64"
+          class="mx-auto h-14 w-14 object-contain"
+          loading="lazy"
+        />
+        <p class="mt-4 text-3xl font-bold text-[#EE763C] font-['Poppins']">{counter.value}</p>
+        <div class="mx-auto my-3 h-0.5 w-10 bg-white/15" />
+        <h3 class="text-base font-semibold text-white">{counter.title}</h3>
+        <p class="mt-2 text-xs text-neutral-400 leading-relaxed">{counter.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<CtaBanner lang={lang} />

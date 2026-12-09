@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MediaView from '../../components/MediaView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="News & Updates | ATOM UAS"
+  description="News, operational milestones, and updates on the evolution of the ATOM platform for industrial and solar photovoltaic inspections."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.media.en}
+  alternates={ROUTE_PAIRS.media}
+>
+  <MediaView lang="en" />
+</Layout>

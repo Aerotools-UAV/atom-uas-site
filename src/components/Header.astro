@@ -1,0 +1,147 @@
+---
+import { ROUTE_PAIRS, type Lang, type RoutePair } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  alternates?: RoutePair;
+}
+
+const { lang, currentPath, alternates } = Astro.props;
+
+const navItems =
+  lang === 'en'
+    ? [
+        { label: 'What is ATOM', href: ROUTE_PAIRS.whatIsAtom.en },
+        { label: 'Services', href: ROUTE_PAIRS.services.en },
+        { label: 'Resources', href: ROUTE_PAIRS.resources.en },
+        { label: 'News', href: ROUTE_PAIRS.media.en },
+        { label: 'Contact', href: ROUTE_PAIRS.contact.en },
+      ]
+    : [
+        { label: 'Qué es ATOM', href: ROUTE_PAIRS.whatIsAtom.es },
+        { label: 'Servicios', href: ROUTE_PAIRS.services.es },
+        { label: 'Recursos', href: ROUTE_PAIRS.resources.es },
+        { label: 'Noticias', href: ROUTE_PAIRS.media.es },
+        { label: 'Contacto', href: ROUTE_PAIRS.contact.es },
+      ];
+
+const homeHref = lang === 'en' ? ROUTE_PAIRS.home.en : ROUTE_PAIRS.home.es;
+const esHref = alternates ? alternates.es : ROUTE_PAIRS.home.es;
+const enHref = alternates ? alternates.en : ROUTE_PAIRS.home.en;
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a
+      href={homeHref}
+      class="inline-flex items-center rounded-lg bg-white/95 px-3 py-1.5 shrink-0 transition-opacity hover:opacity-95"
+      aria-label="ATOM UAS"
+    >
+      <img
+        src="/images/logos/atom-logo.png"
+        alt="ATOM UAS"
+        width="140"
+        height="40"
+        class="h-8 w-auto object-contain"
+      />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7" aria-label={lang === 'en' ? 'Primary navigation' : 'Navegación principal'}>
+      {navItems.map((item) => {
+        const active = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class={`text-sm font-medium transition-colors ${
+              active
+                ? 'text-[#EE763C]'
+                : 'text-neutral-200 hover:text-[#EE763C]'
+            }`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div
+        class="inline-flex items-center rounded-md border border-white/15 bg-[#0B0B0B] p-0.5 text-xs font-semibold"
+        role="group"
+        aria-label={lang === 'en' ? 'Language selector' : 'Selector de idioma'}
+      >
+        <a
+          href={esHref}
+          hreflang="es"
+          class={`rounded px-2.5 py-1 transition-colors ${
+            lang === 'es' ? 'bg-[#EE763C] text-[#050505]' : 'text-neutral-400 hover:text-white'
+          }`}
+        >
+          ES
+        </a>
+        <a
+          href={enHref}
+          hreflang="en"
+          class={`rounded px-2.5 py-1 transition-colors ${
+            lang === 'en' ? 'bg-[#EE763C] text-[#050505]' : 'text-neutral-400 hover:text-white'
+          }`}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="md:hidden inline-flex items-center justify-center rounded-md border border-white/15 p-2 text-neutral-200 hover:border-[#EE763C] hover:text-[#EE763C]"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={lang === 'en' ? 'Toggle menu' : 'Alternar menú'}
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-white/10 bg-[#0B0B0B] px-4 py-4 md:hidden"
+    aria-label={lang === 'en' ? 'Mobile navigation' : 'Navegación móvil'}
+  >
+    <ul class="space-y-2">
+      {navItems.map((item) => {
+        const active = currentPath === item.href;
+        return (
+          <li>
+            <a
+              href={item.href}
+              class={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                active
+                  ? 'bg-[#EE763C]/15 text-[#EE763C]'
+                  : 'text-neutral-200 hover:bg-white/5 hover:text-[#EE763C]'
+              }`}
+            >
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden', expanded);
+    });
+  }
+</script>

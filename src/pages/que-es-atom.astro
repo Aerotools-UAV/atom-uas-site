@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatIsAtomView from '../components/WhatIsAtomView.astro';
+import { ROUTE_PAIRS } from '../data/site';
+---
+
+<Layout
+  title="Qué es ATOM — Plataforma GIS e inspección con drones | ATOM UAS"
+  description="Descubre cómo ATOM sistematiza las inspecciones recurrentes en plantas fotovoltaicas y activos industriales: termografía, electroluminiscencia, GIS, IA e informes."
+  lang="es"
+  canonicalPath={ROUTE_PAIRS.whatIsAtom.es}
+  alternates={ROUTE_PAIRS.whatIsAtom}
+>
+  <WhatIsAtomView lang="es" />
+</Layout>

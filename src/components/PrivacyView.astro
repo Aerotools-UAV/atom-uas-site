@@ -1,0 +1,138 @@
+---
+import { COMPANY_LEGAL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="border-b border-white/10 bg-[#0B0B0B]">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <h1 class="text-3xl sm:text-4xl font-bold text-white">
+      {lang === 'en' ? 'Privacy Policy' : 'Política de Privacidad'}
+    </h1>
+    <p class="mt-2 text-sm text-neutral-400">
+      {lang === 'en'
+        ? 'GDPR & LOPD-GDD compliance — AeroTools – UAV S.L. (No tracking cookies used)'
+        : 'Cumplimiento RGPD y LOPD-GDD — AeroTools – UAV S.L. (Sitio web sin cookies de seguimiento)'}
+    </p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8 text-sm sm:text-base text-neutral-300 leading-relaxed">
+  {lang === 'en' ? (
+    <>
+      <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
+        <h2 class="text-xl font-semibold text-white">1. Data Controller</h2>
+        <p><strong>Controller:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Registered Address:</strong> {COMPANY_LEGAL.registeredAddress}</p>
+        <p><strong>Operations Office:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Contact Email:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">2. Purposes and Lawful Basis</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Contact, demo & quotation enquiries:</strong> To manage and respond to requests submitted through our contact form or via email (Lawful basis: express consent of the data subject under Art. 6(1)(a) GDPR, and pre-contractual measures under Art. 6(1)(b) GDPR where a quote is requested).
+          </li>
+          <li>
+            <strong>Technical security & anti-spam protection:</strong> To prevent automated form abuse via rate limiting and a hidden honeypot field without tracking cookies (Lawful basis: legitimate interest in service security under Art. 6(1)(f) GDPR).
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">3. Retention Period</h2>
+        <p>
+          Personal data provided through the contact form is retained only for as long as necessary to handle your enquiry and during applicable statutory limitation periods (generally up to 12 months if no commercial relationship is formalised, or as required by tax/commercial law if services are contracted).
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">4. Technical Service Providers & Recipients</h2>
+        <p>We do not sell or share personal data with third parties for advertising. Strictly necessary technical infrastructure providers act as data processors or infrastructure hosts:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Static website hosting:</strong> GitHub Pages (GitHub, Inc. / GitHub B.V., serving static assets over HTTPS).</li>
+          <li><strong>Contact form API endpoint:</strong> ATOM Suite infrastructure (<code>suite.atom-uas.com</code>) operated by {COMPANY_LEGAL.legalName}.</li>
+          <li><strong>Corporate email & communications:</strong> Microsoft 365 / Exchange Online (Microsoft Ireland Operations Ltd., EU/EEA).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">5. Cookies & Analytics</h2>
+        <p>
+          <strong>www.atom-uas.com does not use Google Analytics, advertising trackers, or third-party tracking cookies.</strong> Because no non-essential cookies are placed on your device, no cookie consent banner is required.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">6. Data Subject Rights</h2>
+        <p>
+          You may exercise your rights of access, rectification, erasure, restriction, objection, and data portability, as well as withdraw consent at any time, by emailing{' '}
+          <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a>. You also have the right to lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-[#EE763C] underline">www.aepd.es</a>).
+        </p>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
+        <h2 class="text-xl font-semibold text-white">1. Responsable del tratamiento</h2>
+        <p><strong>Responsable:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Domicilio social:</strong> {COMPANY_LEGAL.registeredAddress}</p>
+        <p><strong>Oficina operativa:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Correo de contacto y ejercicio de derechos:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">2. Finalidades y base jurídica del tratamiento</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Gestión de consultas, solicitudes de dossier/demo y presupuestos:</strong> Atender y responder a las solicitudes enviadas mediante el formulario de contacto o por correo electrónico (Base jurídica: consentimiento expreso del interesado ex art. 6.1.a RGPD y, en su caso, aplicación de medidas precontractuales ex art. 6.1.b RGPD).
+          </li>
+          <li>
+            <strong>Seguridad técnica y prevención de spam:</strong> Proteger el formulario frente a envíos automatizados mediante limitación de frecuencia y campo técnico de verificación (honeypot), sin cookies de seguimiento (Base jurídica: interés legítimo en la seguridad de la plataforma ex art. 6.1.f RGPD).
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">3. Plazos de conservación</h2>
+        <p>
+          Los datos personales se conservarán durante el tiempo estrictamente necesario para atender la solicitud planteada y, posteriormente, debidamente bloqueados durante los plazos legales de prescripción aplicables (con carácter general, un máximo de 12 meses para consultas comerciales que no deriven en contratación, o durante los plazos exigidos por la normativa fiscal y mercantil si se formaliza relación contractual).
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">4. Destinatarios y proveedores técnicos</h2>
+        <p>
+          No cedemos ni vendemos datos personales a terceros con fines comerciales. Únicamente intervienen los proveedores técnicos necesarios para el funcionamiento del sitio web y la atención de solicitudes:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Alojamiento web estático:</strong> GitHub Pages (GitHub, Inc. / GitHub B.V.), para la entrega estática segura mediante HTTPS.</li>
+          <li><strong>Infraestructura de formulario de contacto:</strong> API propia en <code>suite.atom-uas.com</code> operada bajo titularidad de {COMPANY_LEGAL.legalName}.</li>
+          <li><strong>Correo electrónico corporativo:</strong> Microsoft 365 / Exchange Online (Microsoft Ireland Operations Ltd., EEE).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">5. Cookies y analítica</h2>
+        <p>
+          <strong>www.atom-uas.com no utiliza Google Analytics, píxeles publicitarios ni cookies de seguimiento o marketing de terceros.</strong> Al no instalarse cookies no esenciales en el dispositivo del usuario, no se muestra banner de consentimiento de cookies.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">6. Derechos de las personas interesadas</h2>
+        <p>
+          Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar el consentimiento prestado, enviando una solicitud a{' '}
+          <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a>. Asimismo, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-[#EE763C] underline">www.aepd.es</a>).
+        </p>
+      </div>
+    </>
+  )}
+</section>

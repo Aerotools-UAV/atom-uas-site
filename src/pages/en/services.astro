@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServicesView from '../../components/ServicesView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="Solar PV & Industrial Asset Inspection Services | ATOM UAS"
+  description="Module thermography, mapping, junction box and inverter thermography, reverse thermography, module traceability, electroluminescence, and 3D As Built tracker surveys."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.services.en}
+  alternates={ROUTE_PAIRS.services}
+>
+  <ServicesView lang="en" />
+</Layout>

@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactView from '../../components/ContactView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="Contact & Quotation Request | ATOM UAS"
+  description="Contact the ATOM team to request a quotation, 2026 technical datasheets, or a live demonstration of our industrial asset inspection platform."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.contact.en}
+  alternates={ROUTE_PAIRS.contact}
+>
+  <ContactView lang="en" />
+</Layout>

@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalNoticeView from '../components/LegalNoticeView.astro';
+import { ROUTE_PAIRS } from '../data/site';
+---
+
+<Layout
+  title="Aviso Legal — AeroTools – UAV S.L. | ATOM UAS"
+  description="Aviso legal, datos identificativos de AeroTools – UAV S.L. y condiciones generales de uso del sitio web www.atom-uas.com."
+  lang="es"
+  canonicalPath={ROUTE_PAIRS.legal.es}
+  alternates={ROUTE_PAIRS.legal}
+>
+  <LegalNoticeView lang="es" />
+</Layout>

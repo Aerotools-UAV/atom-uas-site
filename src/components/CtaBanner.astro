@@ -1,0 +1,28 @@
+---
+import { ROUTE_PAIRS, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const contactHref = lang === 'en' ? ROUTE_PAIRS.contact.en : ROUTE_PAIRS.contact.es;
+---
+
+<section class="relative overflow-hidden border-t border-white/10 bg-[#0B0B0B]">
+  <div
+    class="absolute inset-0 bg-cover bg-center opacity-15"
+    style="background-image: url('/images/hero/cta-bg.jpg');"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-6 px-4 py-12 sm:px-6">
+    <h2 class="text-xl sm:text-2xl font-semibold text-white text-center sm:text-left">
+      {lang === 'en'
+        ? 'Now that you know us a little better... How can we help you?'
+        : 'Ahora que nos conoces un poco mejor... ¿En qué podemos ayudarte?'}
+    </h2>
+    <a href={contactHref} class="atom-btn-primary shrink-0">
+      {lang === 'en' ? 'Contact Us' : 'Contacta con Nosotros'}
+    </a>
+  </div>
+</section>

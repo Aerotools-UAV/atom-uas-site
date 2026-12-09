@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeView from '../../components/HomeView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="ATOM UAS — Advanced Industrial Asset Inspection Management"
+  description="ATOM is a suite of services for advanced inspection management across industrial assets, integrating drone data capture, GIS georeferencing, AI analytics, and O&M reporting."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.home.en}
+  alternates={ROUTE_PAIRS.home}
+>
+  <HomeView lang="en" />
+</Layout>

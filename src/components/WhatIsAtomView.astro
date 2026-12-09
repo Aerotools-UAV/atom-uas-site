@@ -1,0 +1,263 @@
+---
+import CtaBanner from './CtaBanner.astro';
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy =
+  lang === 'en'
+    ? {
+        h1: 'What is ATOM',
+        intro:
+          'Management of recurring inspections is streamlined and systematised with ATOM, enabling standardised procedures across portfolios of photovoltaic plants and industrial assets of any size and location.',
+        listTitle: 'With ATOM, photovoltaic plants achieve:',
+        bullets: [
+          'Minimum drone operating time on site, without affecting normal tracker operation.',
+          'Application of multiple inspection techniques: THERMOGRAPHY, ELECTROLUMINESCENCE…',
+          'Georeferenced information for every module.',
+          'Automated analysis enhanced with AI.',
+          'Speed and agility in delivering reports.',
+          'Results in formats adaptable to field and office workflows.',
+          'Access to all information within a dedicated Web platform.',
+          'Uniform operations across international portfolios.',
+        ],
+        prevLabel: 'Previous',
+        nextLabel: 'Next',
+        segments: [
+          {
+            icon: '/images/icons/plantas-inspeccionadas.png',
+            title: 'Utility-Scale Plants',
+            subtitle: 'Plants from 20 MW to 400 MW',
+          },
+          {
+            icon: '/images/icons/plantas-baja-media-potencia.png',
+            title: 'Low & Medium Capacity Plants',
+            subtitle: 'Plants from 1 MW to 20 MW',
+          },
+          {
+            icon: '/images/icons/autoconsumo-industrial.png',
+            title: 'Industrial Self-Consumption',
+            subtitle: 'Rooftop installations on industrial facilities',
+          },
+          {
+            icon: '/images/icons/autoconsumo-residencial.png',
+            title: 'Residential Self-Consumption',
+            subtitle: 'Rooftop installations in residential areas',
+          },
+        ],
+      }
+    : {
+        h1: 'Qué es ATOM',
+        intro:
+          'La gestión de las inspecciones recurrentes se agiliza y sistematiza con ATOM, que permite aplicar procedimientos estandarizados en carteras de plantas fotovoltaicas y activos industriales de cualquier tamaño y localización.',
+        listTitle: 'Con ATOM, las plantas fotovoltaicas consiguen:',
+        bullets: [
+          'Mínimo tiempo de operación de los drones en planta, sin afectar al funcionamiento normal de seguidores.',
+          'Aplicación de diversas técnicas de inspección: TERMOGRAFÍA, ELECTROLUMINISCENCIA…',
+          'Información georreferenciada de todos los módulos.',
+          'Análisis automatizado y reforzado con IA.',
+          'Rapidez y agilidad en disponer de informes.',
+          'Resultados en formatos adaptables a trabajos en campo y oficina.',
+          'Acceso a toda la información en herramienta Web dedicada.',
+          'Actuaciones uniformes en portfolios internacionales.',
+        ],
+        prevLabel: 'Anterior',
+        nextLabel: 'Siguiente',
+        segments: [
+          {
+            icon: '/images/icons/plantas-inspeccionadas.png',
+            title: 'Grandes Plantas',
+            subtitle: 'Plantas desde 20 MW hasta 400 MW',
+          },
+          {
+            icon: '/images/icons/plantas-baja-media-potencia.png',
+            title: 'Plantas de Baja y Media Potencia',
+            subtitle: 'Plantas desde 1 MW hasta 20 MW',
+          },
+          {
+            icon: '/images/icons/autoconsumo-industrial.png',
+            title: 'Autoconsumo Industrial',
+            subtitle: 'Instalaciones en cubiertas de plantas industriales',
+          },
+          {
+            icon: '/images/icons/autoconsumo-residencial.png',
+            title: 'Autonconsumo Residencial',
+            subtitle: 'Instalaciones en tejados de zonas residenciales',
+          },
+        ],
+      };
+
+const screenshots = [
+  '/images/software/software-01.png',
+  '/images/software/software-02.png',
+  '/images/software/software-03.png',
+  '/images/software/software-04.png',
+  '/images/software/software-05.png',
+];
+---
+
+<section class="border-b border-white/10 bg-[#0B0B0B]">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-[#EE763C]">{copy.h1}</h1>
+    <p class="mt-4 max-w-4xl text-base sm:text-lg text-neutral-300 leading-relaxed">
+      {copy.intro}
+    </p>
+  </div>
+</section>
+
+<!-- Bullets + Side-by-side Software Carousel & Reports -->
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 space-y-12">
+  <div>
+    <h2 class="text-xl font-semibold text-white">{copy.listTitle}</h2>
+    <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-neutral-300">
+      {copy.bullets.map((item) => (
+        <li class="flex items-start gap-3">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EE763C]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- 2 columns matching original distribution: iPad Carousel (left) + Informes (right) -->
+  <div class="grid gap-8 lg:grid-cols-12 items-center">
+    <div class="lg:col-span-7">
+      <div
+        class="relative overflow-hidden rounded-xl border border-white/10 bg-[#0B0B0B] p-4"
+        data-atom-carousel
+      >
+        <div class="relative aspect-[16/11] w-full overflow-hidden rounded-lg">
+          {screenshots.map((src, idx) => (
+            <img
+              src={src}
+              alt={`ATOM Platform ${idx + 1}`}
+              data-slide
+              class={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
+                idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-prev
+          aria-label={copy.prevLabel}
+          class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#050505]/80 text-white hover:border-[#EE763C] hover:text-[#EE763C] cursor-pointer"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-next
+          aria-label={copy.nextLabel}
+          class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#050505]/80 text-white hover:border-[#EE763C] hover:text-[#EE763C] cursor-pointer"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="mt-3 flex items-center justify-center gap-2">
+          {screenshots.map((_, idx) => (
+            <button
+              type="button"
+              data-dot={idx}
+              aria-label={`Slide ${idx + 1}`}
+              class={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === 0 ? 'w-6 bg-[#EE763C]' : 'w-2 bg-white/25 hover:bg-white/50'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 flex justify-center">
+      <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-4 w-full">
+        <img
+          src="/images/software/informes.png"
+          alt="ATOM Web Platform & Reports"
+          class="mx-auto max-h-[380px] w-auto object-contain"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wide aerial solar plant banner + overlapping 4 segment cards (matching original layout) -->
+<section class="pb-16">
+  <div class="relative h-72 sm:h-96 w-full overflow-hidden border-y border-white/10">
+    <img
+      src="/images/hero/solar-aerial.jpg"
+      alt={lang === 'en' ? 'Aerial view of solar photovoltaic plant' : 'Vista aérea de planta solar fotovoltaica'}
+      class="h-full w-full object-cover"
+      loading="lazy"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#050505]/20 via-transparent to-[#050505]"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <div class="relative z-10 mx-auto -mt-20 max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {copy.segments.map((seg) => (
+        <article class="atom-card rounded-xl bg-[#0B0B0B]/95 backdrop-blur-md p-6 text-center shadow-2xl">
+          <img
+            src={seg.icon}
+            alt={seg.title}
+            class="mx-auto h-14 w-14 object-contain"
+            loading="lazy"
+          />
+          <h3 class="mt-4 text-base font-semibold text-[#EE763C]">{seg.title}</h3>
+          <p class="mt-2 text-sm text-neutral-300">{seg.subtitle}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBanner lang={lang} />
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-atom-carousel]').forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll<HTMLImageElement>('[data-slide]'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-prev]');
+    const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-next]');
+    if (!slides.length) return;
+
+    let index = 0;
+
+    function goTo(next: number) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((img, i) => {
+        const active = i === index;
+        img.classList.toggle('opacity-100', active);
+        img.classList.toggle('opacity-0', !active);
+        img.classList.toggle('pointer-events-none', !active);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-[#EE763C]', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-white/25', !active);
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => goTo(index - 1));
+    nextBtn?.addEventListener('click', () => goTo(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+  });
+</script>

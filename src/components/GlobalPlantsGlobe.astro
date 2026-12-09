@@ -1,0 +1,550 @@
+---
+import plantsGeo from '../data/plants-geo.json';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+
+const ui = isEs
+  ? {
+      eyebrow: 'Globo Interactivo 3D · ATOM Coverage',
+      statusText: `467 ubicaciones geolocalizadas · ${SITE.metrics.plants} plantas totales`,
+      privacyNote: 'Ubicaciones redondeadas por confidencialidad de clientes',
+      loading: 'Cargando globo 3D interactivo…',
+      modeDark: 'Oscuro',
+      modeSatellite: 'Satélite',
+      hint: 'Arrastra para rotar el planeta · Rueda/Ctrl o botones +/- para zoom · Pulsa un cluster o punto para ver potencia',
+      regions: [
+        { id: 'global', label: 'Global (16 países)', lng: -10, lat: 22, zoom: 1.85 },
+        { id: 'iberia', label: 'España y Portugal', lng: -3.7, lat: 39.8, zoom: 4.8 },
+        { id: 'europe', label: 'Europa', lng: 11.5, lat: 46.5, zoom: 3.3 },
+        { id: 'americas', label: 'América', lng: -70.0, lat: -8.0, zoom: 2.1 },
+        { id: 'africa-asia', label: 'África y Asia', lng: 28.0, lat: 35.0, zoom: 2.2 },
+        { id: 'oceania', label: 'Oceanía', lng: 143.0, lat: -31.0, zoom: 3.0 },
+      ],
+    }
+  : {
+      eyebrow: '3D Interactive Globe · ATOM Coverage',
+      statusText: `467 geolocated sites · ${SITE.metrics.plants} total plants`,
+      privacyNote: 'Coordinates rounded for client confidentiality',
+      loading: 'Loading interactive 3D globe…',
+      modeDark: 'Dark',
+      modeSatellite: 'Satellite',
+      hint: 'Drag to spin the globe · Scroll or +/- to zoom · Click any cluster or pin to view plant capacity',
+      regions: [
+        { id: 'global', label: 'Global (16 countries)', lng: -10, lat: 22, zoom: 1.85 },
+        { id: 'iberia', label: 'Spain & Portugal', lng: -3.7, lat: 39.8, zoom: 4.8 },
+        { id: 'europe', label: 'Europe', lng: 11.5, lat: 46.5, zoom: 3.3 },
+        { id: 'americas', label: 'Americas', lng: -70.0, lat: -8.0, zoom: 2.1 },
+        { id: 'africa-asia', label: 'Africa & Asia', lng: 28.0, lat: 35.0, zoom: 2.2 },
+        { id: 'oceania', label: 'Oceania', lng: 143.0, lat: -31.0, zoom: 3.0 },
+      ],
+    };
+---
+
+<div class="mt-10 glass-panel border-beam p-3 sm:p-4 bg-[#050505]">
+  <!-- Top Control Bar -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-2 pb-3 mb-3 border-b border-white/10">
+    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+      <span class="live-fleet-dot"></span>
+      <span class="uppercase tracking-wider text-white font-semibold">{ui.eyebrow}</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-brand-accent">
+        {ui.statusText}
+      </span>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label={isEs ? 'Regiones del globo' : 'Globe regions'}>
+      {ui.regions.map((reg, idx) => (
+        <button
+          type="button"
+          class:list={[
+            'js-globe-region px-3 py-1 rounded-full font-mono text-[11px] border transition-all cursor-pointer',
+            idx === 0
+              ? 'bg-[#EE763C] border-[#EE763C] text-white font-bold shadow-[0_0_12px_rgba(238,118,60,0.5)]'
+              : 'bg-white/[0.04] border-white/10 text-white/75 hover:border-brand-accent/60 hover:text-white',
+          ]}
+          data-id={reg.id}
+          data-lng={reg.lng}
+          data-lat={reg.lat}
+          data-zoom={reg.zoom}
+        >
+          {reg.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- 3D MapLibre Container -->
+  <div class="relative rounded-xl overflow-hidden bg-[#050505] border border-white/10 h-[440px] sm:h-[540px]">
+    <div
+      id="aerotools-globe"
+      class="w-full h-full"
+      data-lang={lang}
+    ></div>
+
+    <!-- Top-left Dark / Satellite basemap switcher -->
+    <div
+      class="absolute top-3 left-3 z-10 inline-flex items-center p-1 rounded-full bg-[#0B0B0B]/88 backdrop-blur-md border border-white/15 shadow-lg"
+      role="group"
+      aria-label={isEs ? 'Estilo del mapa' : 'Map style'}
+    >
+      <button
+        type="button"
+        class="js-globe-style px-3 py-1 rounded-full font-mono text-[11px] font-bold bg-[#EE763C] text-white transition-all cursor-pointer"
+        data-style="dark"
+      >
+        {ui.modeDark}
+      </button>
+      <button
+        type="button"
+        class="js-globe-style px-3 py-1 rounded-full font-mono text-[11px] text-white/70 hover:text-white transition-all cursor-pointer"
+        data-style="satellite"
+      >
+        {ui.modeSatellite}
+      </button>
+    </div>
+
+    <div
+      id="aerotools-globe-loading"
+      class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#050505]/90 text-xs font-mono text-white/70 pointer-events-none transition-opacity duration-500"
+    >
+      <span class="live-fleet-dot"></span>
+      <span>{ui.loading}</span>
+    </div>
+
+    <!-- Bottom-left privacy & legend chip -->
+    <div class="pointer-events-none absolute bottom-3 left-3 z-10 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B0B0B]/85 backdrop-blur-md border border-white/15 font-mono text-[10px] text-white/70">
+      <span class="w-2 h-2 rounded-full bg-[#EE763C]"></span>
+      <span>{ui.privacyNote}</span>
+    </div>
+  </div>
+
+  <p class="mt-3 text-[11px] sm:text-xs font-mono text-white/55 text-center">
+    {ui.hint} · <span class="text-white/35">© OpenStreetMap · © CARTO · © Esri</span>
+  </p>
+</div>
+
+<script id="aerotools-plants-geojson" type="application/json" set:html={JSON.stringify(plantsGeo)}></script>
+
+<script>
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  const COUNTRY_ES: Record<string, string> = {
+    SPAIN: 'España',
+    PORTUGAL: 'Portugal',
+    FRANCE: 'Francia',
+    ITALY: 'Italia',
+    UK: 'Reino Unido',
+    IRELAND: 'Irlanda',
+    GREECE: 'Grecia',
+    BULGARIA: 'Bulgaria',
+    ROMANIA: 'Rumanía',
+    MOROCCO: 'Marruecos',
+    CHILE: 'Chile',
+    PANAMA: 'Panamá',
+    'PUERTO RICO': 'Puerto Rico',
+    UZBEKISTAN: 'Uzbekistán',
+    AUSTRALIA: 'Australia',
+    'NEW ZEALAND': 'Nueva Zelanda',
+  };
+
+  const COUNTRY_EN: Record<string, string> = {
+    SPAIN: 'Spain',
+    PORTUGAL: 'Portugal',
+    FRANCE: 'France',
+    ITALY: 'Italy',
+    UK: 'United Kingdom',
+    IRELAND: 'Ireland',
+    GREECE: 'Greece',
+    BULGARIA: 'Bulgaria',
+    ROMANIA: 'Romania',
+    MOROCCO: 'Morocco',
+    CHILE: 'Chile',
+    PANAMA: 'Panama',
+    'PUERTO RICO': 'Puerto Rico',
+    UZBEKISTAN: 'Uzbekistan',
+    AUSTRALIA: 'Australia',
+    'NEW ZEALAND': 'New Zealand',
+  };
+
+  let activeMap: any = null;
+  let spinRaf = 0;
+
+  function destroyGlobe() {
+    if (spinRaf) {
+      cancelAnimationFrame(spinRaf);
+      spinRaf = 0;
+    }
+    if (activeMap) {
+      activeMap.remove();
+      activeMap = null;
+    }
+    const el = document.getElementById('aerotools-globe');
+    if (el) el.dataset.init = '';
+  }
+
+  async function initGlobe() {
+    const container = document.getElementById('aerotools-globe');
+    const dataEl = document.getElementById('aerotools-plants-geojson');
+    const loadingEl = document.getElementById('aerotools-globe-loading');
+    if (!container || !dataEl) return;
+    if (container.dataset.init === '1') return;
+    container.dataset.init = '1';
+
+    const lang = container.dataset.lang === 'en' ? 'en' : 'es';
+    const isEs = lang === 'es';
+    let geojsonData: any;
+    try {
+      geojsonData = JSON.parse(dataEl.textContent || '{}');
+    } catch {
+      return;
+    }
+
+    const mod = await import('maplibre-gl');
+    const maplibregl = (mod as any).default?.Map ? (mod as any).default : mod;
+
+    if (typeof maplibregl.setWorkerUrl === 'function') {
+      maplibregl.setWorkerUrl(new URL('/vendor/maplibre-gl-worker.js', window.location.origin).href);
+    }
+
+    const globalZoom = window.innerWidth >= 640 ? 1.85 : 1.35;
+
+    const map = new maplibregl.Map({
+      container,
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: [-10, 22],
+      zoom: globalZoom,
+      pitch: 0,
+      attributionControl: false,
+    });
+    activeMap = map;
+
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
+
+    let userInteracted = false;
+    const stopSpin = () => { userInteracted = true; };
+    map.on('mousedown', stopSpin);
+    map.on('touchstart', stopSpin);
+    map.on('wheel', stopSpin);
+
+    map.on('error', () => {
+      if (loadingEl && !map.isStyleLoaded()) {
+        loadingEl.textContent = isEs
+          ? 'No se pudieron cargar las teselas del mapa (revisa conexión o bloqueadores).'
+          : 'Could not load map tiles (check connectivity or content blockers).';
+      }
+    });
+
+    map.on('style.load', () => {
+      try {
+        map.setProjection({ type: 'globe' });
+        if (typeof map.setSky === 'function') {
+          map.setSky({
+            'sky-color': '#050505',
+            'horizon-color': '#1c120c',
+            'fog-color': '#0B0B0B',
+            'sky-horizon-blend': 0.35,
+            'horizon-fog-blend': 0.5,
+            'fog-ground-blend': 0.45,
+            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.75, 5, 0.35, 7, 0],
+          });
+        }
+      } catch {
+        // Fallback smoothly to Mercator if device GPU restricts globe
+      }
+
+      // Ensure exact vertical and horizontal centring inside the container
+      map.resize();
+      requestAnimationFrame(() => map.resize());
+
+      // Tune layers to crisp neutral dark (continents #1F1F24, deep black oceans #080809, zero blue tint)
+      const style = map.getStyle();
+      const boundaryIds: string[] = [];
+      if (style?.layers) {
+        for (const layer of style.layers) {
+          if (layer.id === 'background' && layer.type === 'background') {
+            map.setPaintProperty('background', 'background-color', '#1F1F24');
+          } else if (layer.id === 'water' && layer.type === 'fill') {
+            map.setPaintProperty(layer.id, 'fill-color', '#080809');
+          } else if (layer.id.startsWith('boundary_') && layer.type === 'line') {
+            boundaryIds.push(layer.id);
+            map.setPaintProperty(layer.id, 'line-color', '#484852');
+          }
+        }
+      }
+
+      // Real-world ESRI World Imagery raster basemap (hidden until user selects Satellite)
+      map.addSource('esri-satellite-src', {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        maxzoom: 18,
+      });
+
+      const beforeBoundary = style?.layers?.some((l) => l.id === 'boundary_country_outline')
+        ? 'boundary_country_outline'
+        : undefined;
+
+      map.addLayer(
+        {
+          id: 'esri-satellite',
+          type: 'raster',
+          source: 'esri-satellite-src',
+          layout: { visibility: 'none' },
+          paint: {
+            'raster-opacity': 1,
+            'raster-brightness-max': 0.92,
+            'raster-contrast': 0.08,
+          },
+        },
+        beforeBoundary,
+      );
+
+      // Dark / Satellite basemap switcher
+      const styleBtns = document.querySelectorAll<HTMLButtonElement>('.js-globe-style');
+      styleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.style === 'satellite' ? 'satellite' : 'dark';
+          if (map.getLayer('esri-satellite')) {
+            map.setLayoutProperty('esri-satellite', 'visibility', mode === 'satellite' ? 'visible' : 'none');
+          }
+          const borderColour = mode === 'satellite' ? 'rgba(255, 255, 255, 0.35)' : '#484852';
+          for (const bId of boundaryIds) {
+            if (map.getLayer(bId)) {
+              map.setPaintProperty(bId, 'line-color', borderColour);
+            }
+          }
+          styleBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-[#EE763C]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('text-white/70', !active);
+          });
+        });
+      });
+
+      map.addSource('aerotools-plants', {
+        type: 'geojson',
+        data: geojsonData,
+        cluster: true,
+        clusterMaxZoom: 6,
+        clusterRadius: 42,
+        clusterProperties: {
+          totalMw: ['+', ['get', 'mw']],
+        },
+      });
+
+      map.addLayer({
+        id: 'plant-clusters',
+        type: 'circle',
+        source: 'aerotools-plants',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-color': [
+            'step',
+            ['get', 'point_count'],
+            '#EE763C',
+            20,
+            '#f98b55',
+            60,
+            '#FFD060',
+          ],
+          'circle-radius': ['step', ['get', 'point_count'], 15, 15, 20, 50, 26],
+          'circle-stroke-width': 2,
+          'circle-stroke-color': 'rgba(255,255,255,0.45)',
+          'circle-opacity': 0.92,
+        },
+      });
+
+      map.addLayer({
+        id: 'plant-cluster-count',
+        type: 'symbol',
+        source: 'aerotools-plants',
+        filter: ['has', 'point_count'],
+        layout: {
+          'text-field': ['get', 'point_count_abbreviated'],
+          'text-font': ['Montserrat SemiBold', 'Open Sans Bold', 'Noto Sans Regular'],
+          'text-size': 12,
+        },
+        paint: {
+          'text-color': '#050505',
+        },
+      });
+
+      map.addLayer({
+        id: 'plant-points-glow',
+        type: 'circle',
+        source: 'aerotools-plants',
+        filter: ['!', ['has', 'point_count']],
+        paint: {
+          'circle-color': '#EE763C',
+          'circle-radius': 9,
+          'circle-opacity': 0.25,
+        },
+      });
+
+      map.addLayer({
+        id: 'plant-points',
+        type: 'circle',
+        source: 'aerotools-plants',
+        filter: ['!', ['has', 'point_count']],
+        paint: {
+          'circle-color': '#EE763C',
+          'circle-radius': 4.8,
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': '#ffffff',
+        },
+      });
+
+      if (loadingEl) {
+        loadingEl.style.opacity = '0';
+        setTimeout(() => loadingEl.remove(), 450);
+      }
+
+      // Gentle ambient globe spin until user interacts
+      let lastTime = performance.now();
+      const spin = (now: number) => {
+        if (!activeMap || userInteracted) return;
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+        if (map.getZoom() < 2.2) {
+          const c = map.getCenter();
+          c.lng = ((c.lng + dt * 3.2 + 180) % 360) - 180;
+          map.setCenter(c);
+        }
+        spinRaf = requestAnimationFrame(spin);
+      };
+      spinRaf = requestAnimationFrame(spin);
+    });
+
+    map.on('click', 'plant-clusters', async (e: any) => {
+      stopSpin();
+      const features = map.queryRenderedFeatures(e.point, { layers: ['plant-clusters'] });
+      if (!features.length) return;
+      const clusterId = features[0].properties.cluster_id;
+      const source = map.getSource('aerotools-plants') as any;
+      const zoom = await source.getClusterExpansionZoom(clusterId);
+      map.easeTo({
+        center: (features[0].geometry as any).coordinates,
+        zoom: zoom + 0.5,
+        duration: 700,
+      });
+    });
+
+    const popup = new maplibregl.Popup({
+      closeButton: false,
+      closeOnClick: true,
+      className: 'atom-map-popup',
+      offset: 10,
+    });
+
+    map.on('click', 'plant-points', (e: any) => {
+      stopSpin();
+      const ft = e.features?.[0];
+      if (!ft) return;
+      const coords = (ft.geometry as any).coordinates.slice();
+      const props = ft.properties || {};
+      const countryCode = String(props.country || '');
+      const countryName = (isEs ? COUNTRY_ES[countryCode] : COUNTRY_EN[countryCode]) || countryCode;
+      const province = props.province ? ` · ${props.province}` : '';
+      const mwVal = Number(props.mw || 0);
+      const mwStr = mwVal > 0 ? `${mwVal.toLocaleString(isEs ? 'es-ES' : 'en-GB')} MW` : (isEs ? 'Planta PV' : 'PV Plant');
+
+      popup
+        .setLngLat(coords)
+        .setHTML(
+          `<div style="font-family: ui-monospace, monospace; background:#0B0B0B; color:#fff; border:1px solid rgba(238,118,60,0.55); border-radius:10px; padding:8px 11px; min-width:165px;">
+            <div style="font-size:10px; color:#EE763C; text-transform:uppercase; letter-spacing:0.08em;">${countryName}${province}</div>
+            <div style="font-size:14px; font-weight:700; margin-top:2px;">${mwStr}</div>
+            <div style="font-size:10px; color:rgba(255,255,255,0.55); margin-top:3px;">${isEs ? 'Inspeccionada con ATOM' : 'Inspected with ATOM'}</div>
+          </div>`,
+        )
+        .addTo(map);
+    });
+
+    for (const layer of ['plant-clusters', 'plant-points']) {
+      map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
+    }
+
+    // Region switcher buttons
+    const regionBtns = document.querySelectorAll<HTMLButtonElement>('.js-globe-region');
+    regionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopSpin();
+        const lng = Number(btn.dataset.lng);
+        const lat = Number(btn.dataset.lat);
+        const zoom = btn.dataset.id === 'global' ? globalZoom : Number(btn.dataset.zoom);
+        map.flyTo({ center: [lng, lat], zoom, pitch: zoom > 2.5 ? 20 : 0, duration: 1200 });
+
+        regionBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-[#EE763C]', active);
+          b.classList.toggle('border-[#EE763C]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('shadow-[0_0_12px_rgba(238,118,60,0.5)]', active);
+          b.classList.toggle('bg-white/[0.04]', !active);
+          b.classList.toggle('border-white/10', !active);
+          b.classList.toggle('text-white/75', !active);
+        });
+      });
+    });
+  }
+
+  function observeGlobe() {
+    const el = document.getElementById('aerotools-globe');
+    if (!el) return;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            initGlobe();
+          }
+        },
+        { rootMargin: '250px' },
+      );
+      io.observe(el);
+    } else {
+      initGlobe();
+    }
+  }
+
+  document.addEventListener('astro:before-swap', destroyGlobe);
+  document.addEventListener('astro:page-load', observeGlobe);
+  observeGlobe();
+</script>
+
+<style is:global>
+  .atom-map-popup .maplibregl-popup-content {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85) !important;
+  }
+  .atom-map-popup .maplibregl-popup-tip {
+    border-top-color: rgba(238, 118, 60, 0.7) !important;
+  }
+  #aerotools-globe .maplibregl-ctrl-group {
+    background: rgba(15, 15, 17, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65) !important;
+    border-radius: 0.6rem !important;
+    overflow: hidden;
+  }
+  #aerotools-globe .maplibregl-ctrl-group button + button {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  #aerotools-globe .maplibregl-ctrl-group button:hover {
+    background: rgba(238, 118, 60, 0.22) !important;
+  }
+  #aerotools-globe .maplibregl-ctrl-icon {
+    filter: invert(1) brightness(1.3);
+  }
+</style>

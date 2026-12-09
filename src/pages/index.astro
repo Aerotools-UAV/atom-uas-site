@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeView from '../components/HomeView.astro';
+import { ROUTE_PAIRS } from '../data/site';
+---
+
+<Layout
+  title="ATOM UAS — Gestión avanzada de inspecciones en activos industriales"
+  description="ATOM es una suite de servicios dirigidos a la gestión avanzada de inspecciones en activos industriales con drones, entorno GIS, análisis con IA y reporting O&M."
+  lang="es"
+  canonicalPath={ROUTE_PAIRS.home.es}
+  alternates={ROUTE_PAIRS.home}
+>
+  <HomeView lang="es" />
+</Layout>

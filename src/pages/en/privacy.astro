@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PrivacyView from '../../components/PrivacyView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="Privacy Policy — AeroTools – UAV S.L. | ATOM UAS"
+  description="GDPR and LOPD-GDD Privacy Policy of AeroTools – UAV S.L. for www.atom-uas.com. No tracking cookies or third-party analytics."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.privacy.en}
+  alternates={ROUTE_PAIRS.privacy}
+>
+  <PrivacyView lang="en" />
+</Layout>

@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResourcesView from '../components/ResourcesView.astro';
+import { ROUTE_PAIRS } from '../data/site';
+---
+
+<Layout
+  title="Recursos y fichas técnicas 2026 | ATOM UAS"
+  description="Fichas técnicas actualizadas 2026 de la plataforma ATOM, solicitud de dossier técnico y demostración operativa para plantas fotovoltaicas y activos industriales."
+  lang="es"
+  canonicalPath={ROUTE_PAIRS.resources.es}
+  alternates={ROUTE_PAIRS.resources}
+>
+  <ResourcesView lang="es" />
+</Layout>

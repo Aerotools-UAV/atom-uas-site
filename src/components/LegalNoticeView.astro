@@ -1,0 +1,128 @@
+---
+import { COMPANY_LEGAL, ROUTE_PAIRS, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy.es;
+---
+
+<section class="border-b border-white/10 bg-[#0B0B0B]">
+  <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <h1 class="text-3xl sm:text-4xl font-bold text-white">
+      {lang === 'en' ? 'Legal Notice' : 'Aviso Legal'}
+    </h1>
+    <p class="mt-2 text-sm text-neutral-400">
+      {lang === 'en'
+        ? 'Updated corporate and regulatory details — AeroTools – UAV S.L.'
+        : 'Información corporativa y condiciones de uso — AeroTools – UAV S.L.'}
+    </p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 prose prose-invert max-w-none space-y-8 text-sm sm:text-base text-neutral-300 leading-relaxed">
+  {lang === 'en' ? (
+    <>
+      <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
+        <h2 class="text-xl font-semibold text-white">1. Data Controller & Website Owner</h2>
+        <p><strong>Company Name:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>Brand / Platform:</strong> ATOM ({COMPANY_LEGAL.brandName})</p>
+        <p><strong>Tax ID (NIF):</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Registered Address:</strong> {COMPANY_LEGAL.registeredAddress}</p>
+        <p><strong>Operations Office:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Email:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
+        <p><strong>Domain:</strong> https://www.atom-uas.com</p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">2. Purpose & Applicable Law</h2>
+        <p>
+          In compliance with Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSICE), Regulation (EU) 2016/679 (GDPR), and Spanish Organic Law 3/2018 (LOPD-GDD), {COMPANY_LEGAL.legalName} makes this Legal Notice available to users of <strong>www.atom-uas.com</strong>.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">3. General Terms of Use</h2>
+        <p>
+          Access to and browsing of this website confers the status of user and implies acceptance of the terms set out herein. Access does not in itself establish any commercial relationship with {COMPANY_LEGAL.legalName}. Users undertake to use the site, its content, and contact forms lawfully, in good faith, and without infringing third-party rights or disrupting technical operations.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">4. Intellectual and Industrial Property</h2>
+        <p>
+          All source code, visual design, trademarks, logos, software interfaces, graphics, and texts on this website are the property of {COMPANY_LEGAL.legalName} or their respective licensors. Reproduction, distribution, or public communication without prior written authorisation is strictly prohibited.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">5. Personal Data & Security</h2>
+        <p>
+          Personal data submitted via the website contact form is processed in accordance with our{' '}
+          <a href={privacyHref} class="text-[#EE763C] underline">Privacy Policy</a>. Communications between the user's browser and the website are encrypted via HTTPS.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">6. Applicable Law & Jurisdiction</h2>
+        <p>
+          These terms are governed by Spanish law. Unless mandatory consumer regulations dictate otherwise, any dispute arising from access to or use of this website shall be submitted to the competent courts and tribunals of Spain.
+        </p>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="rounded-xl border border-white/10 bg-[#0B0B0B] p-6 space-y-2">
+        <h2 class="text-xl font-semibold text-white">1. Datos del Responsable</h2>
+        <p><strong>Denominación social:</strong> {COMPANY_LEGAL.legalName}</p>
+        <p><strong>Nombre comercial / Plataforma:</strong> ATOM ({COMPANY_LEGAL.brandName})</p>
+        <p><strong>NIF:</strong> {COMPANY_LEGAL.nif}</p>
+        <p><strong>Domicilio social:</strong> {COMPANY_LEGAL.registeredAddress}</p>
+        <p><strong>Oficina operativa:</strong> {COMPANY_LEGAL.operationalOffice}</p>
+        <p><strong>Correo electrónico:</strong> <a href={`mailto:${COMPANY_LEGAL.email}`} class="text-[#EE763C] underline">{COMPANY_LEGAL.email}</a></p>
+        <p><strong>Dominio:</strong> https://www.atom-uas.com</p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">2. Marco normativo</h2>
+        <p>
+          {COMPANY_LEGAL.legalName}, como titular y responsable de este sitio web, cumple con la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSICE), el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPD-GDD).
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">3. Condiciones generales de uso</h2>
+        <p>
+          El acceso y navegación por <strong>www.atom-uas.com</strong> atribuye la condición de usuario y supone la aceptación de las presentes condiciones vigentes en cada momento. El mero acceso a la web no supone el inicio de una relación comercial.
+        </p>
+        <p>
+          El usuario se compromete a utilizar el sitio web y sus contenidos de forma lícita, conforme a la buena fe y al orden público, absteniéndose de realizar conductas que puedan dañar la imagen, los intereses o los sistemas técnicos de {COMPANY_LEGAL.legalName} o de terceros.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">4. Propiedad intelectual e industrial</h2>
+        <p>
+          Todos los contenidos de esta web (textos, código fuente, diseño, marcas, logotipos, capturas de software e imágenes) son titularidad de {COMPANY_LEGAL.legalName} o de sus legítimos licenciantes, quedando prohibida su reproducción, distribución o transformación total o parcial sin autorización expresa por escrito.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">5. Protección de datos y seguridad</h2>
+        <p>
+          El tratamiento de los datos recabados a través del formulario de contacto se rige por lo establecido en la{' '}
+          <a href={privacyHref} class="text-[#EE763C] underline">Política de Privacidad</a>. La comunicación entre el navegador del usuario y este sitio web se realiza mediante protocolo cifrado HTTPS.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-semibold text-white">6. Legislación aplicable y jurisdicción</h2>
+        <p>
+          La relación entre {COMPANY_LEGAL.legalName} y el usuario se regirá por la normativa española vigente. Salvo disposición legal imperativa en contrario, cualquier controversia se someterá a los juzgados y tribunales competentes en España.
+        </p>
+      </div>
+    </>
+  )}
+</section>

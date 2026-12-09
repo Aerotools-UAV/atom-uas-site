@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PrivacyView from '../components/PrivacyView.astro';
+import { ROUTE_PAIRS } from '../data/site';
+---
+
+<Layout
+  title="Política de Privacidad — AeroTools – UAV S.L. | ATOM UAS"
+  description="Política de privacidad y protección de datos personales (RGPD y LOPD-GDD) de AeroTools – UAV S.L. para www.atom-uas.com."
+  lang="es"
+  canonicalPath={ROUTE_PAIRS.privacy.es}
+  alternates={ROUTE_PAIRS.privacy}
+>
+  <PrivacyView lang="es" />
+</Layout>

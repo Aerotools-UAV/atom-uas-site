@@ -1,0 +1,273 @@
+---
+import { COMPANY_LEGAL, ROUTE_PAIRS, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  defaultMessage?: string;
+}
+
+const { lang, defaultMessage = '' } = Astro.props;
+
+const privacyHref = lang === 'en' ? ROUTE_PAIRS.privacy.en : ROUTE_PAIRS.privacy.es;
+const legalHref = lang === 'en' ? ROUTE_PAIRS.legal.en : ROUTE_PAIRS.legal.es;
+
+const copy =
+  lang === 'en'
+    ? {
+        nameLabel: 'Name',
+        namePlaceholder: 'Your full name',
+        emailLabel: 'Email address',
+        emailPlaceholder: 'you@company.com',
+        phoneLabel: 'Phone',
+        phonePlaceholder: '+44 ... / +34 ...',
+        messageLabel: 'Message',
+        messagePlaceholder: 'Tell us about your plant, portfolio or enquiry',
+        acceptPrefix: 'I have read and accept the ',
+        legalLink: 'Legal Notice',
+        and: ' and the ',
+        privacyLink: 'Privacy Policy',
+        submit: 'Send message',
+        sending: 'Sending...',
+        msgOk: 'Message sent. We will reply shortly.',
+        msgErr: 'Could not send message. Please email us at info@atom-uas.com.',
+        msg429: 'Too many requests. Please try again later.',
+        gdprTitle: 'Basic Data Protection Information (GDPR)',
+        gdprLines: [
+          `Controller: ${COMPANY_LEGAL.legalName} (NIF ${COMPANY_LEGAL.nif}).`,
+          'Purpose: Handle your contact, technical dossier or quotation request.',
+          'Lawful basis: Express consent of the data subject.',
+          'Recipients: Essential technical service providers (contact API and corporate email). No data is sold or transferred to third parties.',
+          `Rights: Access, rectification, erasure, objection, restriction and portability at ${COMPANY_LEGAL.email}.`,
+        ],
+      }
+    : {
+        nameLabel: 'Nombre',
+        namePlaceholder: 'Tu nombre completo',
+        emailLabel: 'Correo electrónico',
+        emailPlaceholder: 'tu@empresa.com',
+        phoneLabel: 'Teléfono',
+        phonePlaceholder: '+34 ...',
+        messageLabel: 'Mensaje',
+        messagePlaceholder: 'Cuéntanos qué necesitas',
+        acceptPrefix: 'Acepto el ',
+        legalLink: 'Aviso Legal',
+        and: ' y la ',
+        privacyLink: 'Política de Privacidad',
+        submit: 'Enviar mensaje',
+        sending: 'Enviando...',
+        msgOk: 'Mensaje enviado. Te responderemos pronto.',
+        msgErr: 'No se pudo enviar. Escríbenos a info@atom-uas.com.',
+        msg429: 'Demasiados envíos, prueba más tarde.',
+        gdprTitle: 'Información básica sobre protección de datos (RGPD)',
+        gdprLines: [
+          `Responsable: ${COMPANY_LEGAL.legalName} (NIF ${COMPANY_LEGAL.nif}).`,
+          'Finalidad: Gestionar tu solicitud de contacto, información técnica o presupuesto.',
+          'Legitimación: Consentimiento expreso del interesado.',
+          'Destinatarios: Proveedores técnicos estrictamente necesarios para la prestación del servicio; no se ceden datos a terceros salvo obligación legal.',
+          `Derechos: Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${COMPANY_LEGAL.email}.`,
+        ],
+      };
+---
+
+<form
+  class="space-y-5"
+  data-atom-contact-form
+  data-msg-ok={copy.msgOk}
+  data-msg-err={copy.msgErr}
+  data-msg-429={copy.msg429}
+  data-txt-submit={copy.submit}
+  data-txt-sending={copy.sending}
+  novalidate
+>
+  <!-- Honeypot: fuera de la vista -->
+  <div
+    aria-hidden="true"
+    style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;overflow:hidden;"
+  >
+    <label for="atom-website">Website</label>
+    <input id="atom-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="contact-nombre" class="block text-sm font-medium text-neutral-200 mb-1.5">
+        {copy.nameLabel} <span class="text-[#EE763C]">*</span>
+      </label>
+      <input
+        id="contact-nombre"
+        name="nombre"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder={copy.namePlaceholder}
+        class="w-full rounded-md border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#EE763C] focus:outline-none"
+      />
+    </div>
+
+    <div>
+      <label for="contact-telefono" class="block text-sm font-medium text-neutral-200 mb-1.5">
+        {copy.phoneLabel} <span class="text-[#EE763C]">*</span>
+      </label>
+      <input
+        id="contact-telefono"
+        name="telefono"
+        type="tel"
+        required
+        autocomplete="tel"
+        pattern="[0-9()#&+*\-=. ]+"
+        placeholder={copy.phonePlaceholder}
+        class="w-full rounded-md border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#EE763C] focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="contact-email" class="block text-sm font-medium text-neutral-200 mb-1.5">
+      {copy.emailLabel} <span class="text-[#EE763C]">*</span>
+    </label>
+    <input
+      id="contact-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder={copy.emailPlaceholder}
+      class="w-full rounded-md border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#EE763C] focus:outline-none"
+    />
+  </div>
+
+  <div>
+    <label for="contact-mensaje" class="block text-sm font-medium text-neutral-200 mb-1.5">
+      {copy.messageLabel} <span class="text-[#EE763C]">*</span>
+    </label>
+    <textarea
+      id="contact-mensaje"
+      name="mensaje"
+      rows="4"
+      required
+      placeholder={copy.messagePlaceholder}
+      class="w-full rounded-md border border-white/15 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-[#EE763C] focus:outline-none"
+    >{defaultMessage}</textarea>
+  </div>
+
+  <div class="space-y-3">
+    <label class="flex items-start gap-3 text-sm text-neutral-300 cursor-pointer">
+      <input
+        id="contact-acepta"
+        name="acepta"
+        type="checkbox"
+        required
+        class="mt-0.5 h-4 w-4 rounded border-white/25 bg-[#050505] accent-[#EE763C]"
+      />
+      <span>
+        {copy.acceptPrefix}
+        <a href={legalHref} class="text-[#EE763C] underline hover:text-[#F58954]">{copy.legalLink}</a>
+        {copy.and}
+        <a href={privacyHref} class="text-[#EE763C] underline hover:text-[#F58954]">{copy.privacyLink}</a>.
+        <span class="text-[#EE763C]">*</span>
+      </span>
+    </label>
+
+    <div class="rounded-md border border-white/10 bg-[#050505]/80 p-3.5 text-xs leading-relaxed text-neutral-400">
+      <p class="font-semibold text-neutral-300 mb-1">{copy.gdprTitle}</p>
+      <ul class="space-y-0.5">
+        {copy.gdprLines.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <p class="mt-1.5">
+        <a href={privacyHref} class="text-[#EE763C] hover:underline">
+          {lang === 'en' ? 'Read full Privacy Policy →' : 'Consultar Política de Privacidad completa →'}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div
+    data-form-status
+    role="alert"
+    aria-live="polite"
+    class="hidden rounded-md px-4 py-3 text-sm font-medium"
+  ></div>
+
+  <button type="submit" class="atom-btn-primary w-full sm:w-auto cursor-pointer disabled:opacity-60">
+    {copy.submit}
+  </button>
+</form>
+
+<script>
+  const ENDPOINT = 'https://suite.atom-uas.com/api/contacto';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-atom-contact-form]').forEach((form) => {
+    if (form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+
+    const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const msgOk = form.dataset.msgOk || 'Mensaje enviado. Te responderemos pronto.';
+    const msgErr = form.dataset.msgErr || 'No se pudo enviar. Escríbenos a info@atom-uas.com.';
+    const msg429 = form.dataset.msg429 || 'Demasiados envíos, prueba más tarde.';
+    const txtSubmit = form.dataset.txtSubmit || 'Enviar mensaje';
+    const txtSending = form.dataset.txtSending || 'Enviando...';
+
+    function showStatus(text: string, ok: boolean) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = ok
+        ? 'rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300'
+        : 'rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300';
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const fd = new FormData(form);
+      const chk = form.querySelector<HTMLInputElement>('input[name="acepta"]');
+
+      const payload = {
+        nombre: String(fd.get('nombre') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        telefono: String(fd.get('telefono') || '').trim(),
+        mensaje: String(fd.get('mensaje') || '').trim(),
+        acepta: Boolean(chk && chk.checked),
+        website: String(fd.get('website') || ''),
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = txtSending;
+      }
+      if (statusEl) statusEl.className = 'hidden';
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.status === 429) {
+          showStatus(msg429, false);
+          return;
+        }
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        showStatus(msgOk, true);
+        form.reset();
+      } catch {
+        showStatus(msgErr, false);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = txtSubmit;
+        }
+      }
+    });
+  });
+</script>

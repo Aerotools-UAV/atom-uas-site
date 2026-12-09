@@ -1,0 +1,43 @@
+---
+import RedirectPage from '../components/RedirectPage.astro';
+
+export function getStaticPaths() {
+  const redirects: Array<{ slug: string; to: string }> = [
+    { slug: 'grandes-plantas', to: '/que-es-atom/' },
+    { slug: 'atom-tech', to: '/que-es-atom/' },
+    { slug: 'autoconsumo', to: '/que-es-atom/' },
+    { slug: 'pida-presupuesto', to: '/contacto/' },
+    { slug: 'soporte', to: '/contacto/' },
+    { slug: 'cookies', to: '/privacidad/' },
+    { slug: 'politica-de-cookies-ue', to: '/privacidad/' },
+    { slug: 'noticias', to: '/media/' },
+    { slug: 'fotos', to: '/media/' },
+    { slug: 'videos', to: '/media/' },
+    { slug: 'brochure', to: '/recursos/' },
+    { slug: 'brochure-2023', to: '/recursos/' },
+    { slug: 'casos-practicos', to: '/servicios/' },
+    { slug: 'electroluminiscencia', to: '/servicios/' },
+    { slug: 'entregables', to: '/servicios/' },
+    { slug: 'inventariado', to: '/servicios/' },
+    { slug: 'termografia-alta-resolucion', to: '/servicios/' },
+    { slug: 'termografia-cajas', to: '/servicios/' },
+    { slug: 'termografia-modulos', to: '/servicios/' },
+    { slug: 'espana', to: '/' },
+    { slug: 'author/atom-uas', to: '/media/' },
+    { slug: 'category/noticias', to: '/media/' },
+  ];
+
+  return redirects.map((item) => ({
+    params: { slug: item.slug },
+    props: { to: item.to },
+  }));
+}
+
+interface Props {
+  to: string;
+}
+
+const { to } = Astro.props;
+---
+
+<RedirectPage to={to} />

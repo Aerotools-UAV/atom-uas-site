@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ResourcesView from '../../components/ResourcesView.astro';
+import { ROUTE_PAIRS } from '../../data/site';
+---
+
+<Layout
+  title="Resources & 2026 Technical Datasheets | ATOM UAS"
+  description="Updated 2026 technical datasheets for the ATOM platform, technical dossier request, and operational demo for photovoltaic plants and industrial assets."
+  lang="en"
+  canonicalPath={ROUTE_PAIRS.resources.en}
+  alternates={ROUTE_PAIRS.resources}
+>
+  <ResourcesView lang="en" />
+</Layout>

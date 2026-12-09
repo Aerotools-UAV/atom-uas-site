@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #050505;
+  --color-bg-surface: #0B0B0B;
+  --color-bg-elevated: #141414;
+  --color-bg-card: #111111;
+  --color-accent: #EE763C;
+  --color-accent-hover: #F58954;
+  --color-brand-bg: #0B0B0B;
+  --color-brand-darker: #050505;
+  --color-brand-dark: #0F0F11;
+  --color-brand-surface: #161618;
+  --color-brand-accent: #EE763C;
+  --color-brand-accent-hover: #f98b55;
+  --color-brand-muted: rgba(255, 255, 255, 0.68);
+  --color-brand-light: rgba(255, 255, 255, 0.05);
+  --color-brand-border: rgba(255, 255, 255, 0.1);
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #A3A3A3;
+  --color-text-muted: #737373;
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --primary: #EE763C;
+  --primary-glow: rgba(238, 118, 60, 0.35);
+  --primary-hover: #f98b55;
+  --bg-dark: #0B0B0B;
+  --bg-darker: #050505;
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 20px;
+  --shadow-premium: 0 10px 40px rgba(0, 0, 0, 0.7);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #050505;
+    color: #F5F5F5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: rgba(238, 118, 60, 0.35);
+    color: #ffffff;
+  }
+}
+
+.atom-card {
+  background-color: #0B0B0B;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.atom-card:hover {
+  border-color: rgba(238, 118, 60, 0.45);
+}
+
+.atom-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #EE763C;
+  color: #050505;
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.atom-btn-primary:hover {
+  background-color: #F58954;
+}
+
+.atom-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #F5F5F5;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-display);
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.atom-btn-secondary:hover {
+  border-color: #EE763C;
+  color: #EE763C;
+}
+
+/* ATOM Glassmorphism Panels & 3D Globe Effects */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-premium);
+}
+
+.live-fleet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #EE763C;
+  box-shadow: 0 0 8px #EE763C;
+  animation: livePulse 2s infinite ease-in-out;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamRotate {
+  to { --border-angle: 360deg; }
+}
+
+.border-beam {
+  position: relative;
+}
+
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0%,
+    rgba(238, 118, 60, 0.4) 10%,
+    rgba(255, 180, 80, 1) 20%,
+    rgba(238, 118, 60, 0.4) 30%,
+    transparent 40%,
+    transparent 50%,
+    rgba(238, 118, 60, 0.4) 60%,
+    rgba(255, 180, 80, 1) 70%,
+    rgba(238, 118, 60, 0.4) 80%,
+    transparent 90%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 10;
+  animation: borderBeamRotate 6s linear infinite;
+}

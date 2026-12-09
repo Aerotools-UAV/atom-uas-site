@@ -1,0 +1,108 @@
+---
+import CtaBanner from './CtaBanner.astro';
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const posts =
+  lang === 'en'
+    ? [
+        {
+          title: 'ATOM improves its processes and expands commercial activity',
+          date: '27 January 2023',
+          excerpt:
+            'Operating simultaneously across 4 countries while containerising processes to guarantee scalability and agility in Industry 4.0.',
+          image: '/images/news/accion-comercial-atom.jpg',
+          href: '/atom-mejora-sus-procesos-y-amplia-accion-comercial/',
+        },
+        {
+          title: 'Review of an intense year for ATOM',
+          date: '22 November 2022',
+          excerpt:
+            'ATOM closes 2022 with more than 1,600 MW of photovoltaic capacity inspected with our #ATOM system, entering 2023 with an active pipeline.',
+          image: '/images/news/Noticia_221122_1.jpg',
+          href: '/balance-de-un-ano-intenso-para-atom/',
+        },
+        {
+          title: 'ATOM selected for BFAero Consolidation Phase',
+          date: '4 October 2022',
+          excerpt:
+            'The fourth edition of Business Factory Aero, the entrepreneurship and talent programme of the Civil UAVs Initiative promoted by Xunta de Galicia, selected ATOM.',
+          image: '/images/news/atom-elegido-en-bfaero.jpg',
+          href: '/atom-elegido-en-bfaero-fase-de-consolidacion/',
+        },
+      ]
+    : [
+        {
+          title: 'ATOM mejora sus procesos y amplía acción comercial',
+          date: '27 de enero de 2023',
+          excerpt:
+            'Operar de forma simultánea en 4 países mientras dockerizamos los procesos para garantizar escalabilidad y agilidad de respuesta a clientes en el futuro de la Industria 4.0.',
+          image: '/images/news/accion-comercial-atom.jpg',
+          href: '/atom-mejora-sus-procesos-y-amplia-accion-comercial/',
+        },
+        {
+          title: 'Balance de un año intenso para ATOM',
+          date: '22 de noviembre de 2022',
+          excerpt:
+            'ATOM acaba el año 2022 con más de 1.600 MW fotovoltaicos inspeccionados con nuestro sistema #ATOM. Y el 2023 llega con un pipeline de 830 MW contratados.',
+          image: '/images/news/Noticia_221122_1.jpg',
+          href: '/balance-de-un-ano-intenso-para-atom/',
+        },
+        {
+          title: 'Atom elegido en BFAERO Fase de Consolidación',
+          date: '4 de octubre de 2022',
+          excerpt:
+            'La cuarta edición de la Business Factory Aero, el programa de emprendimiento y talento de la Civil UAVs Initiative impulsado por la Xunta de Galicia, selecciona a ATOM.',
+          image: '/images/news/atom-elegido-en-bfaero.jpg',
+          href: '/atom-elegido-en-bfaero-fase-de-consolidacion/',
+        },
+      ];
+---
+
+<section class="border-b border-white/10 bg-[#0B0B0B]">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-white">
+      {lang === 'en' ? 'News' : 'Noticias'}
+    </h1>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <div class="grid gap-8 md:grid-cols-3">
+    {posts.map((post) => (
+      <article class="atom-card overflow-hidden rounded-xl flex flex-col">
+        <a href={post.href} class="block overflow-hidden">
+          <img
+            src={post.image}
+            alt={post.title}
+            class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+          />
+        </a>
+        <div class="flex flex-1 flex-col justify-between p-6">
+          <div>
+            <p class="text-xs font-medium text-[#EE763C]">{post.date}</p>
+            <h2 class="mt-2 text-lg font-semibold text-white">
+              <a href={post.href} class="hover:text-[#EE763C] transition-colors">
+                {post.title}
+              </a>
+            </h2>
+            <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">{post.excerpt}</p>
+          </div>
+          <div class="mt-5">
+            <a href={post.href} class="text-sm font-semibold text-[#EE763C] hover:underline">
+              {lang === 'en' ? 'Read more »' : 'Leer más »'}
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<CtaBanner lang={lang} />
